@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Develoopini - Learn. Grow. Earn.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+--purple: #7C3AED;
+--purple-light: #A855F7;
+--purple-dark: #4C1D95;
+--orange: #F97316;
+--bg: #0A0A0F;
+--bg2: #0F0B1A;
+--text: #E5E7EB;
+--text-dim: #9CA3AF;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+background-color: var(--bg);
+color: var(--text);
+overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+position: fixed;
+top: 0;
+width: 100%;
+padding: 20px 60px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: rgba(10,10,15,0.85);
+backdrop-filter: blur(12px);
+z-index: 1000;
+border-bottom: 1px solid rgba(124,58,237,0.2);
+}
+
+.logo {
+font-size: 22px;
+font-weight: 800;
+color: white;
+}
+
+.logo span {
+color: var(--purple-light);
+}
+
+.nav-links {
+display: flex;
+gap: 30px;
+list-style: none;
+}
+
+.nav-links a {
+color: var(--text-dim);
+text-decoration: none;
+font-size: 14px;
+font-weight: 500;
+transition: color 0.3s;
+}
+
+.nav-links a:hover {
+color: var(--purple-light);
+}
+
+.nav-btn {
+background: var(--purple);
+color: white;
+padding: 10px 24px;
+border-radius: 50px;
+text-decoration: none;
+font-size: 14px;
+font-weight: 600;
+transition: all 0.3s;
+border: none;
+cursor: pointer;
+}
+
+.nav-btn:hover {
+background: var(--purple-light);
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(124,58,237,0.4);
+}
+
+/* HERO */
+.hero {
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 100px 20px 60px;
+position: relative;
+overflow: hidden;
+}
+
+.hero-bg {
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.15) 0%, transparent 60%),
+radial-gradient(ellipse at 80% 20%, rgba(249,115,22,0.1) 0%, transparent 50%),
+radial-gradient(ellipse at 60% 80%, rgba(168,85,247,0.1) 0%, transparent 50%);
+}
+
+.grid-bg {
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(rgba(124,58,237,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(124,58,237,0.05) 1px, transparent 1px);
+background-size: 50px 50px;
+}
+
+.hero-content {
+position: relative;
+z-index: 1;
+max-width: 800px;
+}
+
+.hero-badge {
+display: inline-block;
+background: rgba(124,58,237,0.2);
+border: 1px solid rgba(124,58,237,0.4);
+color: var(--purple-light);
+padding: 8px 20px;
+border-radius: 50px;
+font-size: 13px;
+font-weight: 500;
+margin-bottom: 30px;
+animation: fadeInDown 0.8s ease;
+}
+
+.hero h1 {
+font-size: clamp(48px, 8vw, 88px);
+font-weight: 800;
+line-height: 1.1;
+margin-bottom: 24px;
+animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero h1 .gradient-text {
+background: linear-gradient(135deg, #7C3AED, #A855F7, #F97316);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.hero p {
+font-size: 18px;
+color: var(--text-dim);
+max-width: 560px;
+margin: 0 auto 40px;
+line-height: 1.7;
+animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-buttons {
+display: flex;
+gap: 16px;
+justify-content: center;
+flex-wrap: wrap;
+animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.btn-primary {
+background: linear-gradient(135deg, var(--purple), var(--purple-light));
+color: white;
+padding: 16px 36px;
+border-radius: 50px;
+text-decoration: none;
+font-size: 16px;
+font-weight: 600;
+transition: all 0.3s;
+box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+}
+
+.btn-primary:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 35px rgba(124,58,237,0.5);
+}
+
+.btn-secondary {
+background: transparent;
+color: white;
+padding: 16px 36px;
+border-radius: 50px;
+text-decoration: none;
+font-size: 16px;
+font-weight: 600;
+border: 2px solid rgba(124,58,237,0.5);
+transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+border-color: var(--purple-light);
+background: rgba(124,58,237,0.1);
+transform: translateY(-3px);
+}
+
+/* STATS */
+.stats {
+padding: 60px 20px;
+display: flex;
+justify-content: center;
+gap: 60px;
+flex-wrap: wrap;
+border-top: 1px solid rgba(124,58,237,0.1);
+border-bottom: 1px solid rgba(124,58,237,0.1);
+background: rgba(124,58,237,0.03);
+}
+
+.stat-item {
+text-align: center;
+}
+
+.stat-number {
+font-size: 42px;
+font-weight: 800;
+background: linear-gradient(135deg, var(--purple-light), var(--orange));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.stat-label {
+font-size: 14px;
+color: var(--text-dim);
+margin-top: 4px;
+}
+
+/* SECTIONS */
+section {
+padding: 100px 20px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.section-tag {
+display: inline-block;
+background: rgba(124,58,237,0.15);
+border: 1px solid rgba(124,58,237,0.3);
+color: var(--purple-light);
+padding: 6px 16px;
+border-radius: 50px;
+font-size: 12px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 20px;
+}
+
+.section-title {
+font-size: clamp(32px, 5vw, 52px);
+font-weight: 800;
+margin-bottom: 16px;
+}
+
+.section-subtitle {
+font-size: 17px;
+color: var(--text-dim);
+max-width: 600px;
+line-height: 1.7;
+margin-bottom: 60px;
+}
+
+/* ABOUT */
+.about {
+text-align: center;
+}
+
+.about .section-subtitle {
+margin: 0 auto 60px;
+}
+
+.about-cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 24px;
+}
+
+.about-card {
+background: rgba(124,58,237,0.05);
+border: 1px solid rgba(124,58,237,0.15);
+border-radius: 20px;
+padding: 36px;
+text-align: left;
+transition: all 0.3s;
+}
+
+.about-card:hover {
+border-color: rgba(124,58,237,0.4);
+background: rgba(124,58,237,0.1);
+transform: translateY(-6px);
+box-shadow: 0 20px 40px rgba(124,58,237,0.15);
+}
+
+.card-icon {
+font-size: 40px;
+margin-bottom: 20px;
+display: block;
+}
+
+.about-card h3 {
+font-size: 20px;
+font-weight: 700;
+margin-bottom: 12px;
+}
+
+.about-card p {
+font-size: 15px;
+color: var(--text-dim);
+line-height: 1.7;
+}
+
+/* FOR LEARNERS */
+.for-learners {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: center;
+}
+
+.learners-content .section-tag { }
+
+.learners-list {
+list-style: none;
+margin-bottom: 40px;
+}
+
+.learners-list li {
+display: flex;
+align-items: flex-start;
+gap: 16px;
+padding: 16px 0;
+border-bottom: 1px solid rgba(124,58,237,0.1);
+font-size: 16px;
+color: var(--text-dim);
+}
+
+.learners-list li:last-child {
+border-bottom: none;
+}
+
+.check-icon {
+width: 24px;
+height: 24px;
+background: linear-gradient(135deg, var(--purple), var(--purple-light));
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+margin-top: 2px;
+font-size: 12px;
+}
+
+.learners-visual {
+background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(168,85,247,0.05));
+border: 1px solid rgba(124,58,237,0.2);
+border-radius: 24px;
+padding: 40px;
+text-align: center;
+}
+
+.visual-emoji {
+font-size: 80px;
+display: block;
+margin-bottom: 20px;
+}
+
+.visual-title {
+font-size: 24px;
+font-weight: 700;
+margin-bottom: 12px;
+}
+
+.visual-text {
+font-size: 15px;
+color: var(--text-dim);
+}
+
+/* FOR INSTRUCTORS */
+.for-instructors {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: center;
+}
+
+.instructors-visual {
+background: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(124,58,237,0.05));
+border: 1px solid rgba(249,115,22,0.2);
+border-radius: 24px;
+padding: 40px;
+text-align: center;
+}
+
+/* SKILLS */
+.skills {
+text-align: center;
+}
+
+.skills-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 16px;
+margin-top: 20px;
+}
+
+.skill-card {
+background: rgba(124,58,237,0.05);
+border: 1px solid rgba(124,58,237,0.15);
+border-radius: 16px;
+padding: 24px 16px;
+transition: all 0.3s;
+cursor: default;
+}
+
+.skill-card:hover {
+border-color: var(--purple);
+background: rgba(124,58,237,0.12);
+transform: translateY(-4px);
+box-shadow: 0 10px 30px rgba(124,58,237,0.2);
+}
+
+.skill-emoji {
+font-size: 32px;
+display: block;
+margin-bottom: 10px;
+}
+
+.skill-name {
+font-size: 13px;
+font-weight: 600;
+color: var(--text-dim);
+}
+
+/* HOW IT WORKS */
+.how-it-works {
+text-align: center;
+}
+
+.steps {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 24px;
+margin-top: 20px;
+}
+
+.step {
+background: rgba(124,58,237,0.04);
+border: 1px solid rgba(124,58,237,0.12);
+border-radius: 20px;
+padding: 36px 24px;
+position: relative;
+transition: all 0.3s;
+}
+
+.step:hover {
+border-color: rgba(124,58,237,0.35);
+transform: translateY(-5px);
+}
+
+.step-number {
+width: 48px;
+height: 48px;
+background: linear-gradient(135deg, var(--purple), var(--purple-light));
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+font-weight: 800;
+margin: 0 auto 20px;
+}
+
+.step h3 {
+font-size: 18px;
+font-weight: 700;
+margin-bottom: 10px;
+}
+
+.step p {
+font-size: 14px;
+color: var(--text-dim);
+line-height: 1.6;
+}
+
+/* CTA */
+.cta-section {
+text-align: center;
+padding: 100px 20px;
+position: relative;
+overflow: hidden;
+}
+
+.cta-bg {
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at center, rgba(124,58,237,0.15) 0%, transparent 70%);
+}
+
+.cta-box {
+position: relative;
+max-width: 700px;
+margin: 0 auto;
+background: rgba(124,58,237,0.08);
+border: 1px solid rgba(124,58,237,0.25);
+border-radius: 32px;
+padding: 70px 50px;
+}
+
+.cta-box h2 {
+font-size: clamp(30px, 5vw, 50px);
+font-weight: 800;
+margin-bottom: 20px;
+}
+
+.cta-box p {
+font-size: 17px;
+color: var(--text-dim);
+margin-bottom: 40px;
+line-height: 1.7;
+}
+
+.cta-buttons {
+display: flex;
+gap: 16px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+/* FOOTER */
+footer {
+border-top: 1px solid rgba(124,58,237,0.15);
+padding: 40px 60px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 20px;
+}
+
+.footer-logo {
+font-size: 18px;
+font-weight: 800;
+}
+
+.footer-logo span {
+color: var(--purple-light);
+}
+
+.footer-text {
+font-size: 13px;
+color: var(--text-dim);
+}
+
+.footer-links {
+display: flex;
+gap: 20px;
+}
+
+.footer-links a {
+color: var(--text-dim);
+text-decoration: none;
+font-size: 13px;
+transition: color 0.3s;
+}
+
+.footer-links a:hover {
+color: var(--purple-light);
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+from { opacity: 0; transform: translateY(-20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-12px); }
+}
+
+.float-anim {
+animation: float 4s ease-in-out infinite;
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: all 0.7s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+nav { padding: 16px 24px; }
+.nav-links { display: none; }
+.for-learners,
+.for-instructors { grid-template-columns: 1fr; gap: 40px; }
+.stats { gap: 30px; }
+footer { flex-direction: column; text-align: center; }
+.cta-box { padding: 50px 24px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="logo">Develop<span>oopini</span></div>
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#learners">For Learners</a></li>
+<li><a href="#instructors">For Instructors</a></li>
+<li><a href="#skills">Skills</a></li>
+</ul>
+<a href="#learners" class="nav-btn">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-bg"></div>
+<div class="grid-bg"></div>
+<div class="hero-content">
+<div class="hero-badge">🇩🇿 Algeria's First Real Learning Platform</div>
+<h1>Learn. Grow.<br><span class="gradient-text">Earn.</span></h1>
+<p>Develoopini connects expert Algerian instructors with motivated learners who want to master real, job-ready skills.</p>
+<div class="hero-buttons">
+<a href="YOUR_GOOGLE_FORM_LEARNERS_LINK" class="btn-primary">🎓 Start Learning</a>
+<a href="YOUR_GOOGLE_FORM_INSTRUCTORS_LINK" class="btn-secondary">💼 Become an Instructor</a>
+</div>
+</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+<div class="stat-item">
+<div class="stat-number">10+</div>
+<div class="stat-label">Expert Instructors</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">50+</div>
+<div class="stat-label">Learners Registered</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">10+</div>
+<div class="stat-label">Skills Available</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">100%</div>
+<div class="stat-label">Algerian Platform</div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+<div class="section-tag">About Us</div>
+<h2 class="section-title">What is Develoopini?</h2>
+<p class="section-subtitle">We believe every Algerian deserves access to quality, practical education. No outdated theory. No wasted time. Just real skills that open real doors.</p>
+<div class="about-cards">
+<div class="about-card">
+<span class="card-icon">🎯</span>
+<h3>Real Skills Only</h3>
+<p>Every course on Develoopini is practical, hands-on, and designed to get you results fast.</p>
+</div>
+<div class="about-card">
+<span class="card-icon">🇩🇿</span>
+<h3>Made for Algeria</h3>
+<p>Our instructors understand the Algerian market and teach content that is directly applicable here.</p>
+</div>
+<div class="about-card">
+<span class="card-icon">💰</span>
+<h3>Learn and Earn</h3>
+<p>Whether you are here to learn or to teach, Develoopini helps you turn skills into income.</p>
+</div>
+</div>
+</section>
+
+<!-- FOR LEARNERS -->
+<section class="reveal" id="learners" style="max-width:1100px;margin:0 auto;padding:100px 20px;">
+<div class="for-learners">
+<div class="learners-content">
+<div class="section-tag">For Learners</div>
+<h2 class="section-title">Start learning today 🎓</h2>
+<ul class="learners-list">
+<li><div class="check-icon">✓</div>Learn real job-ready skills from expert Algerian instructors</li>
+<li><div class="check-icon">✓</div>Study at your own pace on your own schedule</li>
+<li><div class="check-icon">✓</div>Get a verifiable certificate when you complete each course</li>
+<li><div class="check-icon">✓</div>Start learning from as low as 2000 DA per course</li>
+<li><div class="check-icon">✓</div>Direct access to your instructor anytime</li>
+</ul>
+<a href="YOUR_GOOGLE_FORM_LEARNERS_LINK" class="btn-primary">Start Learning Now →</a>
+</div>
+<div class="learners-visual float-anim">
+<span class="visual-emoji">📚</span>
+<div class="visual-title">Ready to grow?</div>
+<div class="visual-text">Join hundreds of Algerians already learning with Develoopini</div>
+</div>
+</div>
+</section>
+
+<!-- FOR INSTRUCTORS -->
+<section class="reveal" id="instructors" style="max-width:1100px;margin:0 auto;padding:100px 20px;">
+<div class="for-instructors">
+<div class="instructors-visual float-anim">
+<span class="visual-emoji">💼</span>
+<div class="visual-title">Share your expertise</div>
+<div class="visual-text">Turn your skills into a steady income stream</div>
+</div>
+<div class="learners-content">
+<div class="section-tag">For Instructors</div>
+<h2 class="section-title">Teach and earn 💼</h2>
+<ul class="learners-list">
+<li><div class="check-icon">✓</div>Share your expertise with thousands of motivated learners</li>
+<li><div class="check-icon">✓</div>You set your own price your own schedule and your content</li>
+<li><div class="check-icon">✓</div>We handle all marketing payments and platform management</li>
+<li><div class="check-icon">✓</div>Start earning from your existing skills immediately</li>
+<li><div class="check-icon">✓</div>Get full support from our team every step of the way</li>
+</ul>
+<a href="YOUR_GOOGLE_FORM_INSTRUCTORS_LINK" class="btn-primary">Join as Instructor →</a>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills reveal" id="skills">
+<div class="section-tag">Skills</div>
+<h2 class="section-title">What can you learn?</h2>
+<p class="section-subtitle">From design to development to marketing and beyond.</p>
+<div class="skills-grid">
+<div class="skill-card"><span class="skill-emoji">🎨</span><div class="skill-name">Graphic Design</div></div>
+<div class="skill-card"><span class="skill-emoji">💻</span><div class="skill-name">Web Development</div></div>
+<div class="skill-card"><span class="skill-emoji">📱</span><div class="skill-name">Social Media</div></div>
+<div class="skill-card"><span class="skill-emoji">🎬</span><div class="skill-name">Video Editing</div></div>
+<div class="skill-card"><span class="skill-emoji">📊</span><div class="skill-name">Data Analysis</div></div>
+<div class="skill-card"><span class="skill-emoji">🤖</span><div class="skill-name">AI Tools</div></div>
+<div class="skill-card"><span class="skill-emoji">✍️</span><div class="skill-name">Copywriting</div></div>
+<div class="skill-card"><span class="skill-emoji">💰</span><div class="skill-name">E-commerce</div></div>
+<div class="skill-card"><span class="skill-emoji">🎙️</span><div class="skill-name">Soft Skills</div></div>
+<div class="skill-card"><span class="skill-emoji">📈</span><div class="skill-name">Entrepreneurship</div></div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works reveal">
+<div class="section-tag">How It Works</div>
+<h2 class="section-title">Simple as 1 2 3</h2>
+<p class="section-subtitle">Getting started on Develoopini takes less than 5 minutes.</p>
+<div class="steps">
+<div class="step">
+<div class="step-number">1</div>
+<h3>Create Account</h3>
+<p>Sign up for free and tell us what you want to learn or teach.</p>
+</div>
+<div class="step">
+<div class="step-number">2</div>
+<h3>Choose Your Path</h3>
+<p>Browse available courses or set up your instructor profile.</p>
+</div>
+<div class="step">
+<div class="step-number">3</div>
+<h3>Start Growing</h3>
+<p>Learn new skills or start teaching and earning immediately.</p>
+</div>
+<div class="step">
+<div class="step-number">4</div>
+<h3>Get Certified</h3>
+<p>Complete your course and receive your Develoopini certificate.</p>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section reveal">
+<div class="cta-bg"></div>
+<div class="cta-box">
+<h2>Ready to start your journey? 🚀</h2>
+<p>Join the first Algerian learning platform built by Algerians for Algerians. Whether you want to learn or earn, Develoopini is for you.</p>
+<div class="cta-buttons">
+<a href="YOUR_GOOGLE_FORM_LEARNERS_LINK" class="btn-primary">🎓 Start Learning</a>
+<a href="YOUR_GOOGLE_FORM_INSTRUCTORS_LINK" class="btn-secondary">💼 Become Instructor</a>
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-logo">Develop<span>oopini</span> <span style="color:var(--text-dim);font-weight:400;font-size:13px;">by LearnifyTech</span></div>
+<div class="footer-text">© 2025 LearnifyTech. All rights reserved. Learn · Grow · Earn</div>
+<div class="footer-links">
+<a href="https://instagram.com/learnifytech">Instagram</a>
+<a href="mailto:learnifytech8@gmail.com">Email</a>
+</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+}
+});
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
